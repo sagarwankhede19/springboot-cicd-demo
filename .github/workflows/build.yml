@@ -7,11 +7,9 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v4
 
@@ -22,5 +20,8 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Build using Maven
+      - name: Build Project
         run: mvn clean package
+
+      - name: List Target Folder
+        run: ls -la target
