@@ -6,7 +6,6 @@ on:
       - main
 
 jobs:
-
   build:
 
     runs-on: ubuntu-latest
@@ -21,6 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
 
-      - name: Verify Java Version
-        run: java -version
+      - name: Build using Maven
+        run: mvn clean package
